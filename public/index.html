@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f4ee">
+    <title>Recipes</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#/">Recipes<span>.</span></a>
+      <label class="recipe-search"><span class="visually-hidden">Search recipes</span><input id="recipe-search" type="search" placeholder="Search recipes…" autocomplete="off"></label>
+      <nav class="recipe-nav-actions" aria-label="Recipe library">
+        <a class="nav-add-recipe" href="./builder/?new=1">+ Add recipe</a>
+        <button id="export-recipes" type="button">Export library</button>
+        <label class="nav-import-recipe">Import<input id="import-recipes" type="file" accept="application/json,.json"></label>
+      </nav>
+    </header>
+    <main id="app" class="page-shell" aria-live="polite">
+      <p class="loading">Loading recipes…</p>
+    </main>
+    <footer class="site-footer">Personal cookbook</footer>
+  </body>
+</html>

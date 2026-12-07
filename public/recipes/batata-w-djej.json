@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "id": "batata-w-djej",
+  "title": "Batata w Djej (Potatoes and Chicken Tray Bake)",
+  "description": "Potatoes and seasoned chicken cooked in the oven on separate trays.",
+  "tags": [
+    "chicken",
+    "potatoes",
+    "oven"
+  ],
+  "notes": "Ingredient quantities were not provided. The original transliterated instructions are preserved verbatim in each step; English readings are in the notes and marked uncertain where appropriate.",
+  "metadata": {
+    "sourceLanguage": "Lebanese Arabic transliteration",
+    "timingAssumptions": "Microwaving uses the 6-minute midpoint of the stated 5–7 minutes; prep times are illustrative estimates. Chicken washing starts at the same time as microwaving."
+  },
+  "ingredients": [
+    "Potatoes",
+    "Chicken",
+    "White vinegar",
+    "Oil",
+    "Salt",
+    "Black pepper",
+    "Lebanese spice",
+    "Cinnamon",
+    "Ginger",
+    "Lemon",
+    "Garlic",
+    "Coriander"
+  ],
+  "equipment": [
+    "Microwave",
+    "Potato baking tray",
+    "Chicken baking tray",
+    "Oven",
+    "Aluminum foil"
+  ],
+  "steps": [
+    {
+      "id": "microwave-potatoes",
+      "title": "Microwave the potatoes",
+      "instructions": "Batata microwave 5-7mns",
+      "cookMinutes": 6,
+      "dependsOn": [],
+      "ingredients": ["Potatoes"],
+      "equipment": ["Microwave"],
+      "notes": "English: Microwave the potatoes for 5–7 minutes. The Gantt chart uses 6 minutes as the midpoint."
+    },
+    {
+      "id": "slice-potatoes",
+      "title": "Slice the potatoes",
+      "instructions": "Batata rondelles",
+      "prepMinutes": 3,
+      "dependsOn": ["microwave-potatoes"],
+      "ingredients": ["Potatoes"],
+      "notes": "English: Cut the potatoes into rounds."
+    },
+    {
+      "id": "oil-potato-tray",
+      "title": "Oil the potato tray",
+      "instructions": "Zet 3a saniyet l batata",
+      "prepMinutes": 1,
+      "dependsOn": ["slice-potatoes"],
+      "ingredients": ["Oil"],
+      "equipment": ["Potato baking tray"],
+      "notes": "English: Put/pour oil onto the potato baking tray."
+    },
+    {
+      "id": "season-potatoes",
+      "title": "Arrange and season the potatoes",
+      "instructions": "Batata bl saniye, 7ot mele7, saniye 3l raf l fou2ane",
+      "prepMinutes": 2,
+      "dependsOn": ["oil-potato-tray"],
+      "ingredients": ["Potatoes", "Salt"],
+      "equipment": ["Potato baking tray"],
+      "notes": "English: Arrange the potatoes in the tray, add salt, and place the tray on the upper rack."
+    },
+    {
+      "id": "wash-chicken",
+      "title": "Wash the chicken",
+      "instructions": "Djej 8assil 5al abyad",
+      "prepMinutes": 3,
+      "dependsOn": [],
+      "ingredients": ["Chicken", "White vinegar"],
+      "equipment": ["Chicken baking tray"],
+      "notes": "English: Wash the chicken with white vinegar."
+    },
+    {
+      "id": "season-chicken",
+      "title": "Season the chicken",
+      "instructions": "Djej zet mele7 bhar aswad bhar lebnene 2erfe ginger",
+      "prepMinutes": 3,
+      "dependsOn": ["wash-chicken"],
+      "ingredients": ["Chicken", "Oil", "Salt", "Black pepper", "Lebanese spice", "Cinnamon", "Ginger"],
+      "notes": "English: Season the chicken with salt, black pepper, Lebanese spice, cinnamon, and ginger."
+    },
+    {
+      "id": "place-chicken-tray",
+      "title": "Put the chicken on the lower rack",
+      "instructions": "Djej saniye wara2 8ar raf te7tene",
+      "prepMinutes": 2,
+      "dependsOn": ["season-chicken"],
+      "ingredients": ["Chicken"],
+      "equipment": ["Chicken baking tray", "Oven"],
+      "notes": "English (uncertain): Put the chicken in its baking tray and place it on the lower rack. “Wara2” may refer to paper or a tray lining; the exact meaning is unclear."
+    },
+    {
+      "id": "cover-chicken",
+      "title": "Cover the chicken",
+      "instructions": "Djej 8atti wara2 aluminium",
+      "prepMinutes": 1,
+      "dependsOn": ["place-chicken-tray"],
+      "ingredients": ["Chicken"],
+      "equipment": ["Aluminum foil"],
+      "notes": "English: Cover the chicken with aluminum foil."
+    },
+    {
+      "id": "set-oven",
+      "prepMinutes": 1,
+      "dependsOn": [],
+      "title": "Set the oven",
+      "instructions": "Foren 200°C.",
+      "notes": "English: Set the oven to 200°C."
+    },
+    {
+      "id": "check-chicken-25-minutes",
+      "title": "Check the chicken after 25 minutes",
+      "instructions": "Kel 5mns, mn ba3d 25mns, ttala3 3l djej. Eza 7mar 2lebo",
+      "cookMinutes": 25,
+      "dependsOn": ["cover-chicken", "set-oven", "season-potatoes"],
+      "ingredients": ["Chicken", "Potatoes"],
+      "equipment": ["Oven"],
+      "notes": "English (uncertain timing): Check the chicken every 5 minutes; after 25 minutes, inspect it and turn it if browned. The original could also mean to start checking every 5 minutes after the 25-minute point. The chart treats this step as the first check at 25 minutes."
+    },
+    {
+      "id": "check-chicken-30-minutes",
+      "title": "At 30 minutes, transfer chicken to the potatoes",
+      "instructions": "30mns, eza djej ntaba5, keb saniyet l djej 3l batata",
+      "cookMinutes": 5,
+      "dependsOn": ["check-chicken-25-minutes"],
+      "ingredients": ["Chicken", "Potatoes"],
+      "notes": "English (uncertain): At 30 minutes, if the chicken is cooked, pour or place the chicken tray contents over the potatoes. The exact transfer method is unclear."
+    },
+    {
+      "id": "add-lemon-garlic-coriander",
+      "title": "Add lemon, garlic, and coriander",
+      "instructions": "S2i l djej bl 7amod toum coriander",
+      "prepMinutes": 2,
+      "dependsOn": ["check-chicken-30-minutes"],
+      "ingredients": ["Lemon", "Garlic", "Coriander"],
+      "notes": "English (uncertain): Moisten or season the chicken with lemon, garlic, and coriander. It is unclear whether these are a sauce or separate seasonings."
+    },
+    {
+      "id": "broil-from-above",
+      "title": "Finish with top heat",
+      "instructions": "Dawe mn fo2",
+      "cookMinutes": 3,
+      "dependsOn": ["add-lemon-garlic-coriander"],
+      "equipment": ["Oven"],
+      "notes": "English (likely interpretation): Turn on the top heat/broiler to brown the dish from above."
+    }
+  ]
+}

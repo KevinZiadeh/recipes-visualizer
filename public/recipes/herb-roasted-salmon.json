@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "id": "herb-roasted-salmon",
+  "title": "Herb-Roasted Salmon with Vegetables",
+  "description": "A weeknight dinner where the vegetables roast while the salmon is prepared.",
+  "author": "Recipes",
+  "servings": 4,
+  "tags": [
+    "dinner",
+    "fish",
+    "weeknight"
+  ],
+  "notes": "Start the vegetables first so they can roast while you prepare the salmon.",
+  "metadata": {
+    "temperatureC": 220,
+    "source": "Example recipe"
+  },
+  "ingredients": [
+    {
+      "name": "salmon fillets",
+      "amount": 4,
+      "unit": "pieces"
+    },
+    {
+      "name": "baby potatoes",
+      "amount": 600,
+      "unit": "g"
+    },
+    {
+      "name": "green beans",
+      "amount": 250,
+      "unit": "g"
+    },
+    {
+      "name": "olive oil",
+      "amount": 2,
+      "unit": "tbsp"
+    },
+    {
+      "name": "lemon",
+      "amount": 1,
+      "unit": ""
+    },
+    {
+      "name": "fresh dill",
+      "amount": 2,
+      "unit": "tbsp"
+    }
+  ],
+  "equipment": [
+    "Baking tray",
+    "Roasting pan",
+    "Small bowl"
+  ],
+  "steps": [
+    {
+      "id": "preheat-oven",
+      "title": "Preheat the oven",
+      "instructions": "Heat the oven to 220°C (425°F).",
+      "prepMinutes": 0,
+      "cookMinutes": 0,
+      "dependsOn": []
+    },
+    {
+      "id": "prepare-vegetables",
+      "title": "Prepare the vegetables",
+      "instructions": "Halve the potatoes and toss with half the olive oil, salt, and pepper.",
+      "prepMinutes": 8,
+      "cookMinutes": 0,
+      "dependsOn": [
+        "preheat-oven"
+      ],
+      "ingredients": [
+        "baby potatoes",
+        "olive oil"
+      ],
+      "equipment": [
+        "Roasting pan"
+      ]
+    },
+    {
+      "id": "roast-vegetables",
+      "title": "Roast the potatoes",
+      "instructions": "Roast the potatoes until nearly tender, turning once.",
+      "prepMinutes": 0,
+      "cookMinutes": 20,
+      "dependsOn": [
+        "prepare-vegetables"
+      ],
+      "equipment": [
+        "Roasting pan"
+      ]
+    },
+    {
+      "id": "prepare-salmon",
+      "title": "Season the salmon",
+      "instructions": "Mix the remaining oil with chopped dill and lemon zest. Rub over the salmon.",
+      "prepMinutes": 6,
+      "cookMinutes": 0,
+      "dependsOn": [
+        "prepare-vegetables"
+      ],
+      "ingredients": [
+        "salmon fillets",
+        "olive oil",
+        "lemon",
+        "fresh dill"
+      ],
+      "equipment": [
+        "Small bowl"
+      ]
+    },
+    {
+      "id": "add-beans-and-salmon",
+      "title": "Add the salmon and beans",
+      "instructions": "Add green beans and salmon to the tray once the potatoes are nearly tender.",
+      "prepMinutes": 2,
+      "cookMinutes": 0,
+      "dependsOn": [
+        "roast-vegetables",
+        "prepare-salmon"
+      ],
+      "ingredients": [
+        "green beans",
+        "salmon fillets"
+      ],
+      "equipment": [
+        "Baking tray"
+      ]
+    },
+    {
+      "id": "finish-roasting",
+      "title": "Finish roasting",
+      "instructions": "Roast until the salmon is cooked through and the beans are tender.",
+      "prepMinutes": 0,
+      "cookMinutes": 12,
+      "dependsOn": [
+        "add-beans-and-salmon"
+      ],
+      "equipment": [
+        "Baking tray"
+      ]
+    }
+  ]
+}

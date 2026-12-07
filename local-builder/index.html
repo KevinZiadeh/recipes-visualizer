@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Local Recipe Builder</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="builder-header">
+      <div><p class="eyebrow">LOCAL WORKSPACE</p><h1>Recipe builder</h1></div>
+      <a href="../" target="_blank" rel="noreferrer">Open public preview ↗</a>
+    </header>
+    <main class="builder-shell">
+      <div class="toolbar">
+        <label for="recipe-select">Edit or choose recipe</label>
+        <select id="recipe-select" aria-label="Select a recipe"></select>
+        <button id="new-recipe" class="button secondary" type="button">New recipe</button>
+      </div>
+      <form id="recipe-form">
+        <section class="form-section">
+          <p class="eyebrow">THE BASICS</p>
+          <div class="form-grid">
+            <label>Recipe title<input id="title" required maxlength="160"></label>
+            <label>Recipe id<input id="id" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" maxlength="80"><small>Lowercase words separated by hyphens.</small></label>
+            <label class="wide">Description<textarea id="description" rows="2"></textarea></label>
+            <label>Author<input id="author"></label>
+            <label>Servings<input id="servings" type="number" min="0.1" step="any"></label>
+            <label class="wide">Tags<input id="tags" placeholder="dinner, vegetarian, quick"></label>
+            <label class="wide">Cook's notes<textarea id="notes" rows="3" placeholder="Optional notes for this recipe"></textarea></label>
+          </div>
+        </section>
+        <section class="form-section">
+          <p class="eyebrow">GATHER</p>
+          <label>Ingredients<small>One per line: ingredient name | amount | unit | optional note</small><textarea id="ingredients" rows="5" placeholder="flour | 250 | g&#10;olive oil | 2 | tbsp"></textarea></label>
+          <label>Equipment<small>One item per line</small><textarea id="equipment" rows="3" placeholder="Mixing bowl&#10;Baking tray"></textarea></label>
+        </section>
+        <section class="form-section">
+          <div class="steps-heading"><div><p class="eyebrow">THE METHOD</p><h2>Steps and timing</h2></div><button id="add-step" class="button secondary" type="button">Add step +</button></div>
+          <p class="help-text">Use one duration for every step. Choose a view to edit either the visual timeline or ingredient-by-step table.</p>
+          <div class="builder-view-switch" role="group" aria-label="Choose an editing view">
+            <button type="button" class="builder-view-button is-active" data-builder-view="timeline" aria-pressed="true">Timeline editor</button>
+            <button type="button" class="builder-view-button" data-builder-view="table" aria-pressed="false">Table editor</button>
+          </div>
+          <div id="visual-schedule" class="visual-schedule" data-builder-panel="timeline" aria-label="Visual drag and resize schedule"></div>
+          <div id="visual-table" class="visual-table" data-builder-panel="table" hidden></div>
+          <div id="steps"></div>
+          <datalist id="step-id-options"></datalist>
+        </section>
+        <section class="form-section">
+          <p class="eyebrow">OPTIONAL DETAILS</p>
+          <label>Custom metadata <small>Any extra recipe fields as a JSON object.</small><textarea id="metadata" rows="5">{}</textarea></label>
+        </section>
+        <div class="save-row">
+          <p id="status" role="status" aria-live="polite"></p>
+          <div class="save-actions">
+            <button id="delete-local-recipe" class="button danger" type="button" hidden>Delete from this browser</button>
+            <button id="save-project-recipe" class="button secondary" type="submit" hidden>Save JSON to project</button>
+            <button id="save-recipe" class="button primary" type="submit">Save to this browser</button>
+          </div>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>

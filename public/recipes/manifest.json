@@ -1,0 +1,34 @@
+{
+  "recipes": [
+    {
+      "id": "batata-w-djej",
+      "title": "Batata w Djej (Potatoes and Chicken Tray Bake)",
+      "description": "Potatoes and seasoned chicken cooked in the oven on separate trays.",
+      "tags": [
+        "chicken",
+        "potatoes",
+        "oven"
+      ]
+    },
+    {
+      "id": "chicken-rice-soup",
+      "title": "Chicken Soup with Spiced Rice, Raisins, and Walnuts",
+      "description": "A gently spiced chicken broth served with rice cooked in the broth, raisins, and walnuts.",
+      "tags": [
+        "soup",
+        "chicken",
+        "rice"
+      ]
+    },
+    {
+      "id": "herb-roasted-salmon",
+      "title": "Herb-Roasted Salmon with Vegetables",
+      "description": "A simple oven dinner with parallel prep and roasting tasks.",
+      "tags": [
+        "dinner",
+        "fish",
+        "weeknight"
+      ]
+    }
+  ]
+}

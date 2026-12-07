@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "chicken-rice-soup",
+  "title": "Chicken Soup with Spiced Rice, Raisins, and Walnuts",
+  "description": "A gently spiced chicken broth served with rice cooked in the broth, raisins, and walnuts.",
+  "author": "Recipes",
+  "servings": 4,
+  "tags": [
+    "soup",
+    "chicken",
+    "rice"
+  ],
+  "notes": "Quantities and timings are estimates because the source notes did not specify them. 'Zbib' is interpreted as raisins, 'joz' as walnuts, 'wara2 8ar' as bay leaves, and '2loubet' as cloves. Serve the raisins and walnuts with the soup; their exact preparation was not specified.",
+  "metadata": {
+    "source": "Recipe notes provided by user",
+    "timingIsEstimated": true
+  },
+  "ingredients": [
+    { "name": "bone-in chicken thighs", "amount": 4, "unit": "pieces" },
+    { "name": "raisins", "amount": 60, "unit": "g" },
+    { "name": "walnuts", "amount": 60, "unit": "g" },
+    { "name": "long-grain rice", "amount": 250, "unit": "g" },
+    { "name": "salt", "amount": 1, "unit": "tsp, or to taste" },
+    { "name": "mixed spice", "amount": 1, "unit": "tsp" },
+    { "name": "ground cinnamon", "amount": 0.5, "unit": "tsp" },
+    { "name": "ground black pepper", "amount": 0.5, "unit": "tsp" },
+    { "name": "star anise", "amount": 1, "unit": "piece" },
+    { "name": "bay leaves", "amount": 2, "unit": "leaves" },
+    { "name": "whole cloves", "amount": 3, "unit": "pieces" },
+    { "name": "white vinegar", "amount": 1, "unit": "tbsp" },
+    { "name": "ground ginger", "amount": 0.5, "unit": "tsp" },
+    { "name": "water", "amount": 2, "unit": "litres, approximately" }
+  ],
+  "equipment": [
+    "Large pot",
+    "Fine-mesh spoon",
+    "Colander"
+  ],
+  "steps": [
+    {
+      "id": "start-chicken-broth",
+      "title": "Start the chicken broth",
+      "instructions": "Put the chicken thighs in a large pot and cover with about 2 litres of water. Add the star anise, bay leaves, cinnamon, salt, mixed spice, and black pepper.",
+      "prepMinutes": 5,
+      "cookMinutes": 0,
+      "dependsOn": [],
+      "ingredients": ["bone-in chicken thighs", "water", "star anise", "bay leaves", "ground cinnamon", "salt", "mixed spice", "ground black pepper"],
+      "equipment": ["Large pot"]
+    },
+    {
+      "id": "boil-and-skim-chicken",
+      "title": "Boil the chicken and skim the broth",
+      "instructions": "Bring the pot to a boil with the white vinegar. Skim the scum from the surface, then lower the heat and simmer until the chicken is cooked through and tender.",
+      "prepMinutes": 3,
+      "cookMinutes": 35,
+      "dependsOn": ["start-chicken-broth"],
+      "ingredients": ["white vinegar"],
+      "equipment": ["Large pot", "Fine-mesh spoon"]
+    },
+    {
+      "id": "remove-chicken-and-strain-broth",
+      "title": "Remove the chicken",
+      "instructions": "Lift out the cooked chicken and set it aside. Remove the bay leaves and star anise. Keep the broth for cooking the rice.",
+      "prepMinutes": 3,
+      "cookMinutes": 0,
+      "dependsOn": ["boil-and-skim-chicken"],
+      "equipment": ["Large pot"]
+    },
+    {
+      "id": "cook-rice-in-broth",
+      "title": "Cook the rice in the chicken broth",
+      "instructions": "Add the rice and whole cloves directly to the hot chicken broth. Stir in the ground ginger and a little additional mixed spice and black pepper. Simmer until the rice is tender, adding water if needed to keep it soup-like.",
+      "prepMinutes": 2,
+      "cookMinutes": 18,
+      "dependsOn": ["remove-chicken-and-strain-broth"],
+      "ingredients": ["long-grain rice", "whole cloves", "ground ginger", "mixed spice", "ground black pepper", "water"],
+      "equipment": ["Large pot"]
+    },
+    {
+      "id": "serve-soup",
+      "title": "Serve the soup",
+      "instructions": "Taste and adjust the seasoning. Serve the chicken with the broth and rice, topped or accompanied with raisins and walnuts.",
+      "prepMinutes": 4,
+      "cookMinutes": 0,
+      "dependsOn": ["cook-rice-in-broth"],
+      "ingredients": ["bone-in chicken thighs", "raisins", "walnuts"]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+:root { color-scheme: light; --paper: #f3f2ed; --ink: #29332d; --muted: #747d76; --line: #d9ddd5; --green: #355b48; --gold: #bd7d43; --white: #fffefa; font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); margin: 0; }
+.builder-header { align-items: center; background: var(--white); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; padding: 20px max(3vw, calc((100vw - 1440px) / 2)); }
+.builder-header h1 { font-size: 27px; font-weight: 650; letter-spacing: -.025em; margin: 0; }
+.eyebrow { color: var(--green); font-size: 10px; font-weight: 700; letter-spacing: .16em; margin: 0 0 8px; }
+.builder-header a { align-items: center; color: var(--green); display: inline-flex; font-size: 12px; min-height: 44px; text-decoration: none; }
+.builder-shell { margin: 0 auto; max-width: 1440px; padding: 26px 3vw 72px; }
+.toolbar { align-items: center; background: var(--white); border: 1px solid var(--line); border-radius: 6px; display: flex; gap: 12px; margin-bottom: 18px; padding: 12px 15px; }
+.toolbar label { color: var(--muted); font-size: 12px; }
+select, input, textarea { background: var(--white); border: 1px solid #d5d8ce; border-radius: 4px; color: var(--ink); font: inherit; font-size: 15px; min-height: 48px; min-width: 0; padding: 11px 12px; width: 100%; }
+.toolbar select { flex: 1; max-width: 430px; }
+input:focus, textarea:focus, select:focus { border-color: var(--green); outline: 2px solid #dfe8df; }
+textarea { line-height: 1.5; resize: vertical; }
+label { color: #48534b; display: flex; flex-direction: column; font-size: 14px; font-weight: 600; gap: 8px; }
+label small { color: var(--muted); font-size: 12px; font-weight: 400; line-height: 1.5; }
+.form-section { background: var(--white); border: 1px solid var(--line); border-radius: 6px; margin-bottom: 16px; padding: 26px; }
+.form-grid { display: grid; gap: 17px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.wide { grid-column: 1 / -1; }
+.form-section > label + label { margin-top: 17px; }
+.steps-heading { align-items: flex-end; display: flex; justify-content: space-between; }
+.steps-heading h2 { font-size: 22px; font-weight: 650; letter-spacing: -.02em; margin: 0; }
+.help-text { color: var(--muted); font-size: 14px; line-height: 1.6; margin: 16px 0; max-width: 900px; }
+.step-card { background: #f7f7f2; border: 1px solid var(--line); border-radius: 5px; margin-top: 14px; padding: 22px; }
+.step-card-heading { align-items: center; display: flex; justify-content: space-between; margin-bottom: 14px; }
+.step-card-heading h3 { font-size: 17px; font-weight: 650; margin: 0; }
+.remove-step { background: none; border: 0; color: #8a5042; cursor: pointer; font-size: 12px; min-height: 44px; min-width: 44px; padding: 8px; }
+.check-label { align-items: center; flex-direction: row; font-weight: 400; }
+.check-label input { accent-color: var(--green); width: auto; }
+.button { border: 1px solid transparent; border-radius: 4px; cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 600; min-height: 44px; padding: 11px 15px; }
+.button.secondary { background: transparent; border-color: #b7c1b6; color: var(--green); }
+.button.primary { background: var(--green); color: white; }
+.button:focus-visible, .remove-step:focus-visible, .builder-header a:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.button:hover { filter: brightness(.96); }
+.save-row { align-items: center; display: flex; justify-content: space-between; min-height: 58px; }
+.save-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 9px; }
+.button.danger { background: #fff7f4; border-color: #d7b4aa; color: #9a5142; }
+#status { color: var(--green); font-size: 11px; line-height: 1.5; margin: 0; max-width: 65%; }
+#status[data-error="true"] { color: #a23d2b; }
+.builder-view-switch { border-bottom: 1px solid var(--line); display: flex; gap: 8px; margin: 18px 0 0; }
+.builder-view-button { background: transparent; border: 1px solid transparent; border-bottom: 0; border-radius: 5px 5px 0 0; color: var(--muted); cursor: pointer; font: inherit; font-size: 16px; font-weight: 600; min-height: 48px; padding: 10px 18px; }
+.builder-view-button.is-active { background: #eef1e8; border-color: #ccd7c8; color: var(--green); }
+.visual-table { background: #eef1e8; border: 1px solid #ccd7c8; border-radius: 0 7px 7px; margin: 0 0 24px; padding: 20px; }
+.builder-table-toolbar { align-items: center; display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; margin-bottom: 16px; }
+.builder-table-toolbar strong { font-size: 21px; font-weight: 650; }
+.builder-table-toolbar p { color: var(--muted); font-size: 15px; line-height: 1.5; margin: 5px 0 0; }
+.builder-table-toolbar > div:last-child { display: flex; flex-wrap: wrap; gap: 10px; }
+.builder-table-scroll { overflow-x: auto; padding-bottom: 8px; }
+.builder-table-grid { min-width: max-content; }
+.builder-table-head, .builder-table-row { display: grid; grid-template-columns: 280px repeat(var(--step-count), minmax(250px, 1fr)); }
+.builder-table-head { align-items: stretch; position: sticky; top: 0; z-index: 1; }
+.builder-table-ingredient-label, .builder-table-step, .builder-table-ingredient, .builder-table-use { border: 1px solid #d5ddd1; padding: 14px; }
+.builder-table-ingredient-label { background: #f7f8f4; color: var(--green); font-size: 15px; font-weight: 700; }
+.builder-table-step { background: #f7f8f4; display: flex; flex-direction: column; gap: 12px; min-width: 250px; }
+.builder-table-step label { font-size: 14px; }
+.builder-table-step input, .builder-table-step textarea { font-size: 16px; }
+.builder-table-more { border-top: 1px solid #dfe4da; padding-top: 9px; }
+.builder-table-more summary { color: var(--green); cursor: pointer; font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+.builder-table-more > label { margin-top: 10px; }
+.builder-table-more .check-label { align-items: center; display: flex; flex-direction: row; }
+.builder-table-more .check-label input { min-height: 18px; width: 18px; }
+.remove-table-step, .remove-table-ingredient { background: none; border: 0; color: #9a5142; cursor: pointer; font: inherit; min-height: 42px; }
+.builder-table-ingredient { align-items: center; background: #f9faf7; display: flex; gap: 8px; }
+.builder-table-ingredient label { flex: 1; font-size: 13px; }
+.builder-table-ingredient label span { color: var(--muted); font-size: 12px; }
+.builder-table-ingredient input { font-size: 15px; }
+.builder-table-use { align-items: center; background: #fffefa; display: flex; justify-content: center; }
+.builder-table-use label { align-items: center; color: var(--muted); display: flex; flex-direction: row; font-size: 13px; gap: 8px; }
+.builder-table-use input { accent-color: var(--green); height: 22px; min-height: 22px; width: 22px; }
+.builder-table-use input:checked + span { color: var(--green); font-weight: 700; }
+.builder-table-empty { color: var(--muted); font-size: 15px; padding: 14px; }
+.step-card[hidden], #steps[hidden], [data-builder-panel][hidden] { display: none !important; }
+
+/* Larger type across the builder, including compact labels and controls. */
+body { font-size: 17px; }
+.builder-header h1 { font-size: 34px; }
+.eyebrow { font-size: 12px; }
+.builder-header a, .toolbar label { font-size: 15px; }
+.toolbar label { min-height: 42px; }
+select, input, textarea { font-size: 17px; min-height: 52px; }
+label { font-size: 16px; }
+label small { font-size: 14px; }
+.check-label input { min-height: 22px; min-width: 22px; width: 22px; }
+.form-section { padding: 30px; }
+.steps-heading h2 { font-size: 28px; }
+.help-text { font-size: 16px; }
+.step-card-heading h3 { font-size: 21px; }
+.remove-step { font-size: 15px; }
+.button { font-size: 15px; }
+#status { font-size: 14px; }
+.schedule-heading strong { font-size: 25px; }
+.schedule-heading p { font-size: 15px; }
+.schedule-axis { font-size: 13px; }
+.schedule-name { font-size: 16px; }
+.schedule-bar { font-size: 15px; }
+.visual-schedule { background: #eef1e8; border: 1px solid #ccd7c8; border-radius: 8px; margin: 20px 0 24px; overflow: hidden; padding: 22px 24px; }
+.schedule-heading { align-items: center; display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; margin-bottom: 20px; }
+.schedule-heading strong { font-size: 22px; font-weight: 650; }
+.schedule-heading p { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 6px 0 0; }
+.chart-add-step { background: var(--green); border: 0; border-radius: 5px; color: white; cursor: pointer; font: 600 14px "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; min-height: 46px; padding: 0 18px; white-space: nowrap; }
+.chart-add-step:hover { background: #264b37; }
+.schedule-ruler { align-items: center; display: grid; gap: 14px; grid-template-columns: 205px minmax(0, 1fr); }
+.schedule-ruler > span { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+.schedule-axis { color: var(--muted); display: flex; font-size: 11px; justify-content: space-between; margin: 0 0 4px; }
+.schedule-row { align-items: center; display: grid; gap: 14px; grid-template-columns: 205px minmax(0, 1fr); min-height: 48px; }
+.schedule-name { font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.schedule-track { background: repeating-linear-gradient(90deg, transparent 0, transparent calc(25% - 1px), #d2dbcf calc(25% - 1px), #d2dbcf 25%); border-bottom: 1px solid #ccd7c8; height: 42px; position: relative; }
+.schedule-bar { align-items: center; background: #527b5c; border: 2px solid #365d40; border-radius: 7px; color: white; cursor: grab; display: flex; font-size: 13px; font-weight: 700; inset-block: 4px; justify-content: center; min-width: 72px; overflow: visible; position: absolute; touch-action: none; white-space: nowrap; }
+.schedule-bar:hover, .schedule-bar.is-selected { background: #3f694a; box-shadow: 0 2px 8px #2b453433; z-index: 1; }
+.bar-time { overflow: hidden; padding: 0 10px; text-overflow: ellipsis; }
+.schedule-bar:active, .schedule-bar.is-dragging { cursor: grabbing; z-index: 1; }
+.schedule-bar:focus-visible { outline: 3px solid #d28c4c; outline-offset: 2px; }
+.resize-handle { align-items: center; background: #f2d8af; border: 2px solid white; border-radius: 8px; cursor: ew-resize; display: flex; height: 27px; justify-content: center; position: absolute; top: 50%; transform: translateY(-50%); width: 17px; z-index: 2; }
+.resize-handle b { background: #76552e; border-radius: 1px; height: 11px; width: 2px; }
+.resize-handle.start { left: -9px; }
+.resize-handle.end { right: -9px; }
+.schedule-bar:hover .resize-handle, .schedule-bar.is-selected .resize-handle { background: #ffe4ba; }
+@media (max-width: 650px) {
+  .visual-schedule { padding: 14px 12px; }
+  .schedule-ruler { align-items: stretch; gap: 2px; grid-template-columns: 1fr; }
+  .schedule-ruler > span { display: none; }
+  .schedule-axis { margin-left: 0; }
+  .schedule-row { align-items: stretch; gap: 5px; grid-template-columns: minmax(0, 1fr); padding: 5px 0; }
+  .schedule-name { font-size: 12px; }
+  .schedule-heading { align-items: flex-start; }
+  .chart-add-step { width: 100%; }
+}
+@media (max-width: 650px) {
+  .builder-header { align-items: flex-start; gap: 15px; padding: 18px 5vw; }
+  .builder-header h1 { font-size: 23px; }
+  .builder-header a { text-align: right; }
+  .form-grid { grid-template-columns: 1fr; }
+  .wide { grid-column: auto; }
+  .toolbar { flex-wrap: wrap; }
+  .toolbar select { max-width: none; order: 2; width: 100%; }
+  .toolbar .button { margin-left: auto; }
+  .form-section { padding: 17px; }
+  .step-card { min-width: 0; padding: 14px; }
+  .steps-heading { align-items: flex-start; flex-wrap: wrap; gap: 12px; }
+  .steps-heading .button { margin-left: auto; }
+  .help-text { font-size: 12px; }
+  .toolbar label { min-height: 44px; }
+  .toolbar .button { min-width: 100px; }
+  .save-row { align-items: stretch; flex-direction: column; gap: 12px; }
+  #status { max-width: none; }
+}
+
+@media (max-width: 400px) {
+  .builder-header { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .builder-header a { margin-left: -10px; padding: 0 10px; }
+  .builder-shell { padding: 18px 4vw 55px; }
+  .toolbar { padding: 10px; }
+  .form-section { padding: 14px; }
+  .save-row .button { width: 100%; }
+}
