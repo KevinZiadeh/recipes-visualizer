@@ -165,7 +165,6 @@ function renderRecipeTable(recipe, exportable = false) {
     const tasks = group.actions.map(({ step }) => renderTask(step)).join("");
     for (let row = 0; row < ingredients.length;) {
       if (!participants.has(ingredients[row].index)) {
-        matrix[row][column] = { markup: `<td class="process-empty" colspan="${group.actions.length}" aria-hidden="true"></td>`, covered: false };
         row += 1;
         continue;
       }
@@ -183,14 +182,59 @@ function renderRecipeTable(recipe, exportable = false) {
   actionGroups.forEach((group, column) => {
     if (!group.global) group.participants.forEach((ingredientIndex) => lastUseByIngredient.set(ingredientIndex, column));
   });
+  const renderIngredientCells = (ingredient, row) => {
+    const cells = [];
+    const lastUse = lastUseByIngredient.get(ingredient.index);
+    for (let column = 0; column < actionGroups.length;) {
+      const cell = matrix[row][column];
+      if (cell?.covered) {
+        column += 1;
+        continue;
+      }
+      if (cell?.markup) {
+        cells.push(cell.markup);
+        column += 1;
+        continue;
+      }
+
+      const inactive = column > lastUse;
+      let end = column;
+      let colspan = 0;
+      while (end < actionGroups.length) {
+        const nextCell = matrix[row][end];
+        if (nextCell?.covered || nextCell?.markup || (end > lastUse) !== inactive) break;
+        colspan += actionGroups[end].actions.length;
+        end += 1;
+      }
+      cells.push(`<td class="process-empty${inactive ? " is-inactive" : ""}" colspan="${colspan}" aria-hidden="true"></td>`);
+      column = end;
+    }
+    return cells.join("");
+  };
   const ingredientRows = ingredients.map((ingredient, row) => `<tr>
     <th scope="row" class="process-ingredient">${ingredient.label}</th>
-    ${matrix[row].map((cell, column) => cell?.covered ? "" : cell?.markup ?? `<td class="process-empty ${column > lastUseByIngredient.get(ingredient.index) ? "is-inactive" : ""}" colspan="${actionGroups[column].actions.length}" aria-hidden="true"></td>`).join("")}
+    ${renderIngredientCells(ingredient, row)}
   </tr>`).join("");
-  const globalRows = actionGroups.filter((group) => group.global).map((group) => `<tr class="process-global-row">
-    <th scope="row" class="process-global-label">Whole dish</th>
-    ${actionGroups.map((columnGroup) => `<td class="${columnGroup === group ? "process-global-action" : "process-empty"}" colspan="${columnGroup.actions.length}"${columnGroup === group ? `>${columnGroup.actions.map(({ step }) => renderTask(step)).join("")}` : " aria-hidden=\"true\"></td>"}`).join("")}
-  </tr>`).join("");
+  const globalRows = actionGroups.filter((group) => group.global).map((group) => {
+    const cells = [];
+    for (let column = 0; column < actionGroups.length;) {
+      const columnGroup = actionGroups[column];
+      if (columnGroup === group) {
+        cells.push(`<td class="process-global-action" colspan="${columnGroup.actions.length}">${columnGroup.actions.map(({ step }) => renderTask(step)).join("")}</td>`);
+        column += 1;
+        continue;
+      }
+      let end = column;
+      let colspan = 0;
+      while (end < actionGroups.length && actionGroups[end] !== group) {
+        colspan += actionGroups[end].actions.length;
+        end += 1;
+      }
+      cells.push(`<td class="process-empty" colspan="${colspan}" aria-hidden="true"></td>`);
+      column = end;
+    }
+    return `<tr class="process-global-row"><th scope="row" class="process-global-label">Whole dish</th>${cells.join("")}</tr>`;
+  }).join("");
   const columnCount = Math.max(1, actionSteps.length);
   const minWidth = 250 + columnCount * 190;
   return `<section class="recipe-table-panel" aria-label="Recipe table view">
